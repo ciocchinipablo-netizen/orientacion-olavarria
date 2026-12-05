@@ -1,23 +1,26 @@
 ---
+import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { inlineMd } from '../lib/markdown';
+
+const { seo, hero, facts, stages, nots, closing } = (await getEntry('pageProceso', 'proceso'))!.data;
 ---
-<BaseLayout title="El proceso de orientación vocacional — Orientación Olavarría" description="Cómo es un proceso de orientación vocacional en Olavarría: etapas, duración, modalidad y qué NO es. Presencial y online.">
+<BaseLayout title={seo.title} description={seo.description}>
 
 <section class="band hero">
   <div class="stack wide">
-    <p class="eyebrow">El proceso</p>
-    <h1>Qué pasa, exactamente, cuando venís.</h1>
-    <p class="lead">La orientación vocacional tiene fama de caja negra. No debería. Esto es todo lo que hacemos, en qué orden y para qué.</p>
+    <p class="eyebrow">{hero.eyebrow}</p>
+    <h1>{hero.title}</h1>
+    <p class="lead" set:html={inlineMd(hero.lead)} />
   </div>
 </section>
 
 <section class="band tint">
   <div class="stack-lg">
     <div class="cols">
-      <div class="card"><h3>Duración</h3><p>Entre 8 y 10 encuentros, uno por semana. El ritmo exacto depende de cada caso.</p></div>
-      <div class="card"><h3>Modalidad</h3><p>Presencial en Olavarría u online por videollamada. El proceso funciona igual de bien de las dos formas. <a href="/sobre-mi/">Conocé más sobre mí</a>.</p></div>
-      <div class="card"><h3>Encuentros</h3><p>Individuales. Si el caso lo requiere, sumamos una entrevista con la familia.</p></div>
-      <div class="card"><h3>Honorarios</h3><p>Se consultan directamente — escribime y te cuento.</p></div>
+      {facts.map((fact) => (
+      <div class="card"><h3>{fact.title}</h3><p set:html={inlineMd(fact.text)} /></div>
+      ))}
     </div>
   </div>
 </section>
@@ -25,42 +28,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <section class="band">
   <div class="stack-lg">
     <div class="stack-sm wide">
-      <p class="eyebrow">Las etapas</p>
-      <h2>Cuatro etapas, entre ocho y diez encuentros.</h2>
+      <p class="eyebrow">{stages.eyebrow}</p>
+      <h2>{stages.title}</h2>
     </div>
     <div class="steps">
+      {stages.steps.map((step, i) => (
       <div class="step">
-        <div class="n">01</div>
+        <div class="n">{String(i + 1).padStart(2, '0')}</div>
         <div class="stack-sm">
-          <span class="when">Primer encuentro</span>
-          <h3>Encuadre</h3>
-          <p>Qué te trae, qué te preocupa, qué esperás de esto. Salís sabiendo cómo vamos a trabajar y cuánto va a durar.</p>
+          <span class="when">{step.when}</span>
+          <h3>{step.title}</h3>
+          <p set:html={inlineMd(step.text)} />
         </div>
       </div>
-      <div class="step">
-        <div class="n">02</div>
-        <div class="stack-sm">
-          <span class="when">Siguientes encuentros</span>
-          <h3>Explorar</h3>
-          <p>Relevamos tu situación actual, tus intereses y aptitudes. Trabajamos con técnicas y entrevistas, no con un cuestionario que escupe un resultado.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="n">03</div>
-        <div class="stack-sm">
-          <span class="when">Etapa de información</span>
-          <h3>Informarse en serio</h3>
-          <p>Carreras, planes de estudio, universidades, qué se hace realmente en cada profesión. Mucha ansiedad se disuelve con información concreta.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="n">04</div>
-        <div class="stack-sm">
-          <span class="when">Cierre</span>
-          <h3>Devolución</h3>
-          <p>Una devolución oral y un informe escrito que te llevás — sobre todo si estás terminando el secundario. Queda como registro de todo lo que trabajamos.</p>
-        </div>
-      </div>
+      ))}
     </div>
   </div>
 </section>
@@ -68,35 +49,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <section class="band tint">
   <div class="stack-lg">
     <div class="stack-sm wide">
-      <p class="eyebrow">Aclaremos</p>
-      <h2>Qué no es un proceso de orientación.</h2>
+      <p class="eyebrow">{nots.eyebrow}</p>
+      <h2>{nots.title}</h2>
     </div>
     <div class="nots">
+      {nots.items.map((item) => (
       <div class="not">
-        <b>No es un test que te dice qué estudiar.</b>
-        <p>Uso técnicas y cuestionarios, sí, pero como material de trabajo. Ninguna herramienta reemplaza el pensar.</p>
+        <b>{item.title}</b>
+        <p set:html={inlineMd(item.text)} />
       </div>
-      <div class="not">
-        <b>No decido yo por vos.</b>
-        <p>Mi trabajo es que llegues a tu decisión con mejor información y menos ruido encima. La elección es tuya.</p>
-      </div>
-      <div class="not">
-        <b>No es para toda la vida.</b>
-        <p>Elegís para este momento. La elección vocacional no es un evento único: a lo largo de la vida se vuelve a elegir más de una vez.</p>
-      </div>
-      <div class="not">
-        <b>No es terapia.</b>
-        <p>Es un proceso acotado, con un objetivo concreto y un final previsto. Si aparece algo que merece otro espacio, te lo digo.</p>
-      </div>
+      ))}
     </div>
   </div>
 </section>
 
 <section class="band">
   <div class="stack narrow">
-    <h2>¿Te queda alguna duda?</h2>
-    <p class="lead">Escribime y te la respondo. Sin vueltas y sin compromiso.</p>
-    <div class="btnrow"><a class="btn" href="/contacto/">Hacer una consulta</a></div>
+    <h2>{closing.title}</h2>
+    <p class="lead" set:html={inlineMd(closing.lead)} />
+    <div class="btnrow"><a class="btn" href="/contacto/">{closing.cta}</a></div>
   </div>
 </section>
 

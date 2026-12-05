@@ -13,14 +13,15 @@ backend:
   # Switch to repo if the repository is ever made private.
   auth_scope: public_repo
   commit_messages:
-    create: 'Nuevo artículo: "{{slug}}"'
-    update: 'Editar artículo: "{{slug}}"'
-    delete: 'Borrar artículo: "{{slug}}"'
+    create: 'Crear {{collection}}: "{{slug}}"'
+    update: 'Editar {{collection}}: "{{slug}}"'
+    delete: 'Borrar {{collection}}: "{{slug}}"'
     uploadMedia: 'Subir imagen "{{path}}"'
     deleteMedia: 'Borrar imagen "{{path}}"'
 
-media_folder: public/img/blog
-public_folder: /img/blog
+# Fallback for anything without its own media settings: served as-is, unoptimized.
+media_folder: public/img/uploads
+public_folder: /img/uploads
 
 # Spanish titles -> clean ASCII slugs ("Reflexión sobre el año" -> reflexion-sobre-el-ano)
 slug:
@@ -36,6 +37,10 @@ collections:
     label: Artículos
     label_singular: Artículo
     folder: src/content/blog
+    # Relative to the collection folder: uploads land in src/content/blog/images/ and are
+    # written as `images/foo.jpg` (relative to the .md), so Astro optimizes them.
+    media_folder: images
+    public_folder: images
     extension: md
     format: frontmatter
     create: true
@@ -55,7 +60,215 @@ collections:
         widget: select
         options: [Elegir, Herramientas, Para padres, Cambiar, Familia, Reflexión]
       - { label: Resumen corto, name: excerpt, widget: text, hint: "Una o dos oraciones. ≈120–155 caracteres; se usa como descripción en Google y en el listado." }
-      - { label: Imagen de portada, name: image, widget: image, required: false }
+      # No URL option: the schema's image() only accepts uploaded files (a URL fails the build).
+      - { label: Imagen de portada, name: image, widget: image, required: false, choose_url: false }
       - { label: Descripción de la imagen, name: imageAlt, widget: string, required: false, hint: "Qué se ve en la imagen, para lectores de pantalla y buscadores. Dejalo vacío si es solo decorativa." }
       - { label: Borrador, name: draft, widget: boolean, default: false, required: false, hint: "Si está activado, el artículo se guarda pero no se publica en el sitio." }
       - { label: Contenido, name: body, widget: markdown }
+
+  # Text and photos of the fixed pages: src/content/pages/*.yml, schemas in src/content.config.ts.
+  # Photos are uploaded to src/assets/pages/ (so Astro optimizes them) and stored relative to the
+  # YAML file (`../../assets/pages/foo.jpg`), the form Astro's image() resolves. "Texto con formato"
+  # fields only support bold/italic/links (rendered by src/lib/markdown.ts).
+  - name: pages
+    label: Páginas
+    label_singular: Página
+    media_folder: /src/assets/pages
+    public_folder: ../../assets/pages
+    files:
+      - name: inicio
+        label: Inicio
+        file: src/content/pages/inicio.yml
+        fields:
+          - label: Buscadores (Google)
+            name: seo
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Título de la pestaña, name: title, widget: string, hint: "Aparece en Google y en la pestaña del navegador. Idealmente menos de 60 caracteres." }
+              - { label: Descripción, name: description, widget: text, hint: "Aparece debajo del título en Google. ≈120–155 caracteres." }
+          - label: Portada
+            name: hero
+            widget: object
+            fields:
+              - { label: Foto de fondo, name: image, widget: image, hint: "Se muestra detrás del texto, con un velo de color encima. Usá una foto horizontal de al menos 1064 px de ancho." }
+              - { label: Descripción de la foto, name: image_alt, widget: string, required: false, hint: "Dejalo vacío si la foto es solo decorativa (como la biblioteca)." }
+              - { label: Texto chico de arriba, name: eyebrow, widget: string }
+              - { label: Título principal, name: title, widget: markdown, minimal: true, buttons: [italic], editor_components: [], hint: "Para cortar la línea en un lugar puntual: Shift+Enter. La palabra en cursiva se resalta en color." }
+              - { label: Texto de presentación, name: lead, widget: markdown, minimal: true, buttons: [bold, italic, link], editor_components: [] }
+              - { label: Botón principal (va a Contacto), name: cta_primary, widget: string }
+              - { label: Botón secundario (va a El proceso), name: cta_secondary, widget: string }
+              - { label: Nota debajo de los botones, name: note, widget: string }
+          - label: Para quién es
+            name: audience
+            widget: object
+            fields:
+              - { label: Texto chico de arriba, name: eyebrow, widget: string }
+              - { label: Título, name: title, widget: string }
+              - label: Tarjetas
+                name: cards
+                widget: list
+                min: 1
+                collapsed: true
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Título, name: title, widget: string }
+                  - { label: Texto, name: text, widget: markdown, minimal: true, buttons: [bold, italic, link], editor_components: [] }
+          - label: Cómo es (etapas)
+            name: process
+            widget: object
+            fields:
+              - { label: Texto chico de arriba, name: eyebrow, widget: string }
+              - { label: Título, name: title, widget: string }
+              - { label: Texto, name: lead, widget: markdown, minimal: true, buttons: [bold, italic, link], editor_components: [] }
+              - label: Etapas
+                name: steps
+                widget: list
+                min: 1
+                collapsed: true
+                summary: "{{fields.title}}"
+                hint: "Se numeran solas (01, 02…). Las mismas etapas están también en la página «El proceso»: si cambiás algo, cambialo en las dos."
+                fields:
+                  - { label: Cuándo, name: when, widget: string }
+                  - { label: Título, name: title, widget: string }
+                  - { label: Texto, name: text, widget: markdown, minimal: true, buttons: [bold, italic, link], editor_components: [] }
+          - label: Del blog
+            name: blog
+            widget: object
+            hint: "Muestra los 3 últimos artículos. Los textos «sin artículos» solo se ven si no hay ninguno publicado."
+            fields:
+              - { label: Texto chico de arriba, name: eyebrow, widget: string }
+              - { label: Título, name: title, widget: string }
+              - { label: Sin artículos — etiqueta, name: empty_meta, widget: string }
+              - { label: Sin artículos — título, name: empty_title, widget: string }
+              - { label: Sin artículos — texto, name: empty_text, widget: markdown, minimal: true, buttons: [bold, italic, link], editor_components: [] }
+              - { label: Botón (va a Artículos), name: cta, widget: string }
+          - label: Cierre
+            name: closing
+            widget: object
+            fields:
+              - { label: Título, name: title, widget: string }
+              - { label: Texto, name: lead, widget: markdown, minimal: true, buttons: [bold, italic, link], editor_components: [] }
+              - { label: Botón (va a Contacto), name: cta, widget: string }
+
+      - name: proceso
+        label: El proceso
+        file: src/content/pages/proceso.yml
+        fields:
+          - label: Buscadores (Google)
+            name: seo
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Título de la pestaña, name: title, widget: string, hint: "Aparece en Google y en la pestaña del navegador. Idealmente menos de 60 caracteres." }
+              - { label: Descripción, name: description, widget: text, hint: "Aparece debajo del título en Google. ≈120–155 caracteres." }
+          - label: Portada
+            name: hero
+            widget: object
+            fields:
+              - { label: Texto chico de arriba, name: eyebrow, widget: string }
+              - { label: Título principal, name: title, widget: string }
+              - { label: Texto de presentación, name: lead, widget: markdown, minimal: true, buttons: [bold, italic, link], editor_components: [] }
+          - label: Datos prácticos (tarjetas)
+            name: facts
+            widget: list
+            min: 1
+            collapsed: true
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Título, name: title, widget: string }
+              - { label: Texto, name: text, widget: markdown, minimal: true, buttons: [bold, italic, link], editor_components: [] }
+          - label: Las etapas
+            name: stages
+            widget: object
+            fields:
+              - { label: Texto chico de arriba, name: eyebrow, widget: string }
+              - { label: Título, name: title, widget: string }
+              - label: Etapas
+                name: steps
+                widget: list
+                min: 1
+                collapsed: true
+                summary: "{{fields.title}}"
+                hint: "Se numeran solas (01, 02…). Las mismas etapas están también en la página «Inicio»: si cambiás algo, cambialo en las dos."
+                fields:
+                  - { label: Cuándo, name: when, widget: string }
+                  - { label: Título, name: title, widget: string }
+                  - { label: Texto, name: text, widget: markdown, minimal: true, buttons: [bold, italic, link], editor_components: [] }
+          - label: Qué no es
+            name: nots
+            widget: object
+            fields:
+              - { label: Texto chico de arriba, name: eyebrow, widget: string }
+              - { label: Título, name: title, widget: string }
+              - label: Aclaraciones
+                name: items
+                widget: list
+                min: 1
+                collapsed: true
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Frase en negrita, name: title, widget: string }
+                  - { label: Texto, name: text, widget: markdown, minimal: true, buttons: [bold, italic, link], editor_components: [] }
+          - label: Cierre
+            name: closing
+            widget: object
+            fields:
+              - { label: Título, name: title, widget: string }
+              - { label: Texto, name: lead, widget: markdown, minimal: true, buttons: [bold, italic, link], editor_components: [] }
+              - { label: Botón (va a Contacto), name: cta, widget: string }
+
+      - name: sobre-mi
+        label: Sobre mí
+        file: src/content/pages/sobre-mi.yml
+        fields:
+          - label: Buscadores (Google)
+            name: seo
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Título de la pestaña, name: title, widget: string, hint: "Aparece en Google y en la pestaña del navegador. Idealmente menos de 60 caracteres." }
+              - { label: Descripción, name: description, widget: text, hint: "Aparece debajo del título en Google. ≈120–155 caracteres." }
+          - { label: Foto, name: photo, widget: image, hint: "Foto vertical 4:5 (por ejemplo 600 × 750 px o más). También es la foto que Google asocia a tu perfil." }
+          - { label: Descripción de la foto, name: photo_alt, widget: string, hint: "Qué se ve en la foto, para lectores de pantalla y buscadores." }
+          - { label: Texto chico de arriba, name: eyebrow, widget: string }
+          - { label: Título (nombre), name: title, widget: string }
+          - { label: Texto de presentación, name: lead, widget: markdown, minimal: true, buttons: [bold, italic, link], editor_components: [] }
+          - label: Bio
+            name: bio
+            widget: markdown
+            required: false
+            minimal: true
+            buttons: [bold, italic, link]
+            editor_components: []
+            hint: >-
+              Mientras esté vacía no se muestra. Idea: dos párrafos en primera persona (separados por una línea en blanco).
+              1) La orientación vocacional como la rama de la psicología que siempre te interesó y por qué hoy es especialmente relevante:
+              la caída de las grandes instituciones dio más libertad, pero también la responsabilidad de sostener solo decisiones que antes
+              venían más encuadradas, a lo que se suma la incertidumbre de la IA en el mundo laboral; esa ansiedad es donde trabajás.
+              2) Tu enfoque: la elección no como un evento único y definitivo sino algo que se repite a lo largo de la vida, y qué te distingue
+              en cómo acompañás ese proceso.
+          - label: Datos
+            name: facts
+            widget: list
+            min: 1
+            collapsed: true
+            summary: "{{fields.label}}: {{fields.value}}"
+            fields:
+              - { label: Dato, name: label, widget: string }
+              - { label: Valor, name: value, widget: string }
+
+      - name: contacto
+        label: Contacto
+        file: src/content/pages/contacto.yml
+        fields:
+          - label: Buscadores (Google)
+            name: seo
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Título de la pestaña, name: title, widget: string, hint: "Aparece en Google y en la pestaña del navegador. Idealmente menos de 60 caracteres." }
+              - { label: Descripción, name: description, widget: text, hint: "Aparece debajo del título en Google. ≈120–155 caracteres." }
+          - { label: Texto chico de arriba, name: eyebrow, widget: string }
+          - { label: Título principal, name: title, widget: string }
+          - { label: Texto de presentación, name: lead, widget: markdown, minimal: true, buttons: [bold, italic, link], editor_components: [] }

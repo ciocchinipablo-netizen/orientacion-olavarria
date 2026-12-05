@@ -1,21 +1,32 @@
 ---
-import { Font } from 'astro:assets';
+import { Font, getImage } from 'astro:assets';
 import '../styles/global.css';
 
 interface Props {
   title: string;
   description: string;
   ogType?: 'website' | 'article';
-  image?: string;
+  /** Share image: an imported/collection image (resized to ≤1200px JPEG) or a path under public/. */
+  image?: ImageMetadata | string;
   imageAlt?: string;
   noindex?: boolean;
 }
 
 const { title, description, ogType = 'website', image, imageAlt, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const imageUrl = new URL(image || '/og.png', Astro.site).href;
-// Width/height are only known for the default share image (1200×630).
+// Social networks don't read avif/webp reliably: share images are emitted as JPEG.
+const ogImage =
+  image && typeof image === 'object'
+    ? await getImage({ src: image, width: Math.min(image.width, 1200), format: 'jpg' })
+    : undefined;
+const imageUrl = new URL(ogImage?.src || (typeof image === 'string' && image) || '/og.png', Astro.site).href;
 const isDefaultImage = imageUrl === new URL('/og.png', Astro.site).href;
+// Width/height are only known for the default share image (1200×630) and generated ones.
+const ogSize = isDefaultImage
+  ? { width: 1200, height: 630 }
+  : ogImage
+    ? { width: ogImage.attributes.width, height: ogImage.attributes.height }
+    : undefined;
 const ogImageAlt =
   imageAlt ||
   (isDefaultImage
@@ -48,8 +59,8 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
 <meta property="og:site_name" content="Orientación Olavarría">
 <meta property="og:image" content={imageUrl}>
 {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt}>}
-{isDefaultImage && <meta property="og:image:width" content="1200">}
-{isDefaultImage && <meta property="og:image:height" content="630">}
+{ogSize && <meta property="og:image:width" content={String(ogSize.width)}>}
+{ogSize && <meta property="og:image:height" content={String(ogSize.height)}>}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content={imageUrl}>
 <link rel="icon" href="/favicon.ico" sizes="32x32">

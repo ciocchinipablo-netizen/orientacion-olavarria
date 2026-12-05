@@ -20,6 +20,9 @@ export default defineConfig({
   site,
   output: 'static',
   trailingSlash: 'always',
+  // Default image layout; mainly so images in Markdown bodies (which can't pass
+  // props) get a responsive srcset/sizes instead of a single width.
+  image: { layout: 'constrained' },
   // Downloaded at build time and served from /_astro/fonts/ (no runtime request to Google).
   fonts: [{
     provider: fontProviders.google(),

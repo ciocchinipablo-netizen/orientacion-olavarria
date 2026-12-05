@@ -1,0 +1,54 @@
+seo:
+  title: "Orientación vocacional en Olavarría y online · Pablo Ciocchini"
+  description: "Espacio de orientación vocacional y ocupacional en Olavarría, con Pablo Ciocchini, psicólogo (M.P. 40361). Atención presencial y online."
+hero:
+  image: ../../assets/pages/biblioteca.jpg
+  image_alt: ""
+  eyebrow: "Orientación vocacional y ocupacional · Olavarría y online"
+  title: |-
+    ¿Y vos qué vas
+    a *estudiar*?
+  lead: "Es la pregunta más pesada que le hacemos a alguien de diecisiete años. Este es un espacio para responderla con tiempo, con método y sin que la decisión te caiga encima."
+  cta_primary: "Pedir una primera entrevista"
+  cta_secondary: "Cómo trabajo"
+  note: "Atención presencial en Olavarría y online"
+audience:
+  eyebrow: "Para quién es"
+  title: "No hace falta estar perdido para venir."
+  cards:
+    - title: "Terminás el secundario"
+      text: "Tenés que elegir algo y sentís que ninguna opción termina de cerrar. O te gustan demasiadas cosas a la vez."
+    - title: "Ya empezaste una carrera"
+      text: "Estás cursando y algo no encaja. Antes de abandonar o de bancarte cuatro años más, vale la pena entender qué pasa."
+    - title: "Sos madre o padre"
+      text: "Querés acompañar sin presionar y no sabés bien dónde está esa línea. También trabajo con las familias."
+    - title: "Estás en otro momento"
+      text: "Tenés treinta, cuarenta, cincuenta, y la pregunta volvió. Un cambio de rumbo también se puede pensar."
+process:
+  eyebrow: "Cómo es"
+  title: "Cuatro etapas, entre ocho y diez encuentros."
+  lead: "Un proceso ordenado, con un principio y un final claros. No es una charla abierta sin rumbo."
+  steps:
+    - when: "Primer encuentro"
+      title: "Encuadre"
+      text: "Qué te trae, qué te preocupa, qué esperás de esto. Salís sabiendo cómo vamos a trabajar y cuánto va a durar."
+    - when: "Siguientes encuentros"
+      title: "Explorar"
+      text: "Relevamos tu situación actual, tus intereses y aptitudes. Trabajamos con técnicas y entrevistas, no con un cuestionario que escupe un resultado."
+    - when: "Etapa de información"
+      title: "Informarse en serio"
+      text: "Carreras, planes de estudio, universidades, qué se hace realmente en cada profesión. Mucha ansiedad se disuelve con información concreta."
+    - when: "Cierre"
+      title: "Devolución"
+      text: "Una devolución oral y un informe escrito que te llevás — sobre todo si estás terminando el secundario. Queda como registro de todo lo que trabajamos."
+blog:
+  eyebrow: "Del blog"
+  title: "Escribo sobre esto."
+  empty_meta: "Próximamente"
+  empty_title: "El primer artículo está en camino"
+  empty_text: "En cuanto publique el primero, va a aparecer acá."
+  cta: "Ver todos los artículos"
+closing:
+  title: "Una primera entrevista no compromete a nada."
+  lead: "Nos conocemos, me contás en qué andás y te explico cómo trabajo. Si te sirve, seguimos."
+  cta: "Escribirme"

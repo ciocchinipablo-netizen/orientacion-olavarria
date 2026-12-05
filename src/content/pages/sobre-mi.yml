@@ -1,0 +1,18 @@
+seo:
+  title: "Pablo Ciocchini, psicólogo (M.P. 40361) · Orientación Olavarría"
+  description: "Pablo Ciocchini, Lic. en Psicología (UNLP, M.P. 40361), formado en orientación vocacional y ocupacional. Atiende en Olavarría y online."
+photo: ../../assets/pages/pablo.jpg
+photo_alt: "Pablo Ciocchini"
+eyebrow: "Sobre mí"
+title: "Pablo Ciocchini"
+lead: "Soy psicólogo y trabajo la orientación vocacional y ocupacional en Olavarría, presencial y online."
+bio: ""
+facts:
+  - label: "Matrícula"
+    value: "M.P. 40361"
+  - label: "Formación"
+    value: "Lic. en Psicología — UNLP, 2017"
+  - label: "Posgrado"
+    value: "Introducción a la Orientación Vocacional Ocupacional (Centro de Salud Mental N.º 3) · en curso: Orientación Vocacional, Teoría y Práctica, con Sergio Rascovan"
+  - label: "Atiende en"
+    value: "Olavarría y online"

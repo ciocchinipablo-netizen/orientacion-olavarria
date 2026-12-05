@@ -1,5 +1,8 @@
 // Sitewide JSON-LD (schema.org). Only facts that are visible on the site go here.
 
+import { getImage } from 'astro:assets';
+import { getEntry } from 'astro:content';
+
 export const SITE_URL = 'https://orientacionolavarria.com.ar';
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const PRACTICE_ID = `${SITE_URL}/#practice`;
@@ -54,13 +57,13 @@ const practice = {
   },
 };
 
-const person = {
+const personBase = {
   '@type': 'Person',
   '@id': PERSON_ID,
   name: 'Pablo Ciocchini',
   jobTitle: 'Psicólogo',
   url: `${SITE_URL}/sobre-mi/`,
-  image: `${SITE_URL}/img/pablo.jpg`,
+  image: '', // set in getSiteGraph()
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad Nacional de La Plata' },
   hasCredential: [
     { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'Licenciatura en Psicología (UNLP, 2017)' },
@@ -71,8 +74,16 @@ const person = {
   sameAs: [INSTAGRAM],
 };
 
-/** WebSite + ProfessionalService + Person, as one @graph. */
-export const siteGraph = {
-  '@context': 'https://schema.org',
-  '@graph': [website, practice, person],
-};
+/**
+ * WebSite + ProfessionalService + Person, as one @graph. The Person image is the
+ * CMS-managed photo on /sobre-mi/, as built by Astro (hashed /_astro/ URL).
+ */
+export async function getSiteGraph() {
+  const { photo } = (await getEntry('pageSobreMi', 'sobre-mi'))!.data;
+  const { src } = await getImage({ src: photo, format: 'jpg' });
+  const person = { ...personBase, image: new URL(src, SITE_URL).href };
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [website, practice, person],
+  };
+}

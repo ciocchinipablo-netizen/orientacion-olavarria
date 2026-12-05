@@ -1,0 +1,48 @@
+seo:
+  title: "El proceso de orientación vocacional — Orientación Olavarría"
+  description: "Cómo es un proceso de orientación vocacional en Olavarría: etapas, duración, modalidad y qué NO es. Presencial y online."
+hero:
+  eyebrow: "El proceso"
+  title: "Qué pasa, exactamente, cuando venís."
+  lead: "La orientación vocacional tiene fama de caja negra. No debería. Esto es todo lo que hacemos, en qué orden y para qué."
+facts:
+  - title: "Duración"
+    text: "Entre 8 y 10 encuentros, uno por semana. El ritmo exacto depende de cada caso."
+  - title: "Modalidad"
+    text: "Presencial en Olavarría u online por videollamada. El proceso funciona igual de bien de las dos formas. [Conocé más sobre mí](/sobre-mi/)."
+  - title: "Encuentros"
+    text: "Individuales. Si el caso lo requiere, sumamos una entrevista con la familia."
+  - title: "Honorarios"
+    text: "Se consultan directamente — escribime y te cuento."
+stages:
+  eyebrow: "Las etapas"
+  title: "Cuatro etapas, entre ocho y diez encuentros."
+  steps:
+    - when: "Primer encuentro"
+      title: "Encuadre"
+      text: "Qué te trae, qué te preocupa, qué esperás de esto. Salís sabiendo cómo vamos a trabajar y cuánto va a durar."
+    - when: "Siguientes encuentros"
+      title: "Explorar"
+      text: "Relevamos tu situación actual, tus intereses y aptitudes. Trabajamos con técnicas y entrevistas, no con un cuestionario que escupe un resultado."
+    - when: "Etapa de información"
+      title: "Informarse en serio"
+      text: "Carreras, planes de estudio, universidades, qué se hace realmente en cada profesión. Mucha ansiedad se disuelve con información concreta."
+    - when: "Cierre"
+      title: "Devolución"
+      text: "Una devolución oral y un informe escrito que te llevás — sobre todo si estás terminando el secundario. Queda como registro de todo lo que trabajamos."
+nots:
+  eyebrow: "Aclaremos"
+  title: "Qué no es un proceso de orientación."
+  items:
+    - title: "No es un test que te dice qué estudiar."
+      text: "Uso técnicas y cuestionarios, sí, pero como material de trabajo. Ninguna herramienta reemplaza el pensar."
+    - title: "No decido yo por vos."
+      text: "Mi trabajo es que llegues a tu decisión con mejor información y menos ruido encima. La elección es tuya."
+    - title: "No es para toda la vida."
+      text: "Elegís para este momento. La elección vocacional no es un evento único: a lo largo de la vida se vuelve a elegir más de una vez."
+    - title: "No es terapia."
+      text: "Es un proceso acotado, con un objetivo concreto y un final previsto. Si aparece algo que merece otro espacio, te lo digo."
+closing:
+  title: "¿Te queda alguna duda?"
+  lead: "Escribime y te la respondo. Sin vueltas y sin compromiso."
+  cta: "Hacer una consulta"

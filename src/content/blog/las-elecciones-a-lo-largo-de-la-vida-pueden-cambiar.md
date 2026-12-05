@@ -29,7 +29,7 @@ Haber elegido un día chocolate y dulce de leche, no hace que no podamos volver 
 
 Una elección, no tiene porque ser inmanente. Se puede repensar, replantear, incluso, volver para atrás. Sino, preguntémosle a Messi, que en un momento de su vida dijo que la selección  no era para él. Para luego, seguramente luego de reflexionar y hablar con su gente, decir que quería volver. 
 
-![](/img/blog/messi-orientacion-vocacional.jpg)
+![](images/messi-orientacion-vocacional.jpg)
 
 Se puede en un momento elegir y pensar una cosa, y luego otra. Si Messi lo pudo hacer (y menos mal que lo hizo), por qué nosotros no podríamos también hacerlo.
 

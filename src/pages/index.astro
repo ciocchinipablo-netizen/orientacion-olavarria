@@ -1,28 +1,31 @@
 ---
 import { Picture } from 'astro:assets';
+import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import biblioteca from '../assets/home/biblioteca.jpg';
 import PostList from '../components/PostList.astro';
 import { getPublishedPosts } from '../lib/posts';
-import { siteGraph } from '../lib/schema';
+import { inlineMd } from '../lib/markdown';
+import { getSiteGraph } from '../lib/schema';
 
+const { seo, hero, audience, process, blog, closing } = (await getEntry('pageInicio', 'inicio'))!.data;
+const siteGraph = await getSiteGraph();
 const latest = (await getPublishedPosts()).slice(0, 3);
 ---
-<BaseLayout title="Orientación vocacional en Olavarría y online · Pablo Ciocchini" description="Espacio de orientación vocacional y ocupacional en Olavarría, con Pablo Ciocchini, psicólogo (M.P. 40361). Atención presencial y online.">
+<BaseLayout title={seo.title} description={seo.description}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(siteGraph)} />
 
 <div class="hero-bg">
-  <Picture src={biblioteca} alt="" formats={['avif', 'webp']} widths={[640, 1064]} sizes="100vw" loading="eager" fetchpriority="high" />
+  <Picture src={hero.image} alt={hero.image_alt} formats={['avif', 'webp']} widths={[640, 1064]} sizes="100vw" loading="eager" fetchpriority="high" />
   <section class="band hero">
     <div class="stack hero-text">
-      <p class="eyebrow">Orientación vocacional y ocupacional · Olavarría y online</p>
-      <h1>¿Y vos qué vas<br>a <em>estudiar</em>?</h1>
-      <p class="lead">Es la pregunta más pesada que le hacemos a alguien de diecisiete años. Este es un espacio para responderla con tiempo, con método y sin que la decisión te caiga encima.</p>
+      <p class="eyebrow">{hero.eyebrow}</p>
+      <h1 set:html={inlineMd(hero.title)} />
+      <p class="lead" set:html={inlineMd(hero.lead)} />
       <div class="btnrow">
-        <a class="btn" href="/contacto/">Pedir una primera entrevista</a>
-        <a class="btn ghost" href="/proceso/">Cómo trabajo</a>
+        <a class="btn" href="/contacto/">{hero.cta_primary}</a>
+        <a class="btn ghost" href="/proceso/">{hero.cta_secondary}</a>
       </div>
-      <p class="quiet">Atención presencial en Olavarría y online</p>
+      <p class="quiet">{hero.note}</p>
     </div>
   </section>
 </div>
@@ -30,26 +33,16 @@ const latest = (await getPublishedPosts()).slice(0, 3);
 <section class="band tint">
   <div class="stack-lg">
     <div class="stack-sm wide">
-      <p class="eyebrow">Para quién es</p>
-      <h2>No hace falta estar perdido para venir.</h2>
+      <p class="eyebrow">{audience.eyebrow}</p>
+      <h2>{audience.title}</h2>
     </div>
     <div class="cols">
+      {audience.cards.map((card) => (
       <div class="card">
-        <h3>Terminás el secundario</h3>
-        <p>Tenés que elegir algo y sentís que ninguna opción termina de cerrar. O te gustan demasiadas cosas a la vez.</p>
+        <h3>{card.title}</h3>
+        <p set:html={inlineMd(card.text)} />
       </div>
-      <div class="card">
-        <h3>Ya empezaste una carrera</h3>
-        <p>Estás cursando y algo no encaja. Antes de abandonar o de bancarte cuatro años más, vale la pena entender qué pasa.</p>
-      </div>
-      <div class="card">
-        <h3>Sos madre o padre</h3>
-        <p>Querés acompañar sin presionar y no sabés bien dónde está esa línea. También trabajo con las familias.</p>
-      </div>
-      <div class="card">
-        <h3>Estás en otro momento</h3>
-        <p>Tenés treinta, cuarenta, cincuenta, y la pregunta volvió. Un cambio de rumbo también se puede pensar.</p>
-      </div>
+      ))}
     </div>
   </div>
 </section>
@@ -57,43 +50,21 @@ const latest = (await getPublishedPosts()).slice(0, 3);
 <section class="band">
   <div class="stack-lg">
     <div class="stack-sm wide">
-      <p class="eyebrow">Cómo es</p>
-      <h2>Cuatro etapas, entre ocho y diez encuentros.</h2>
-      <p class="lead">Un proceso ordenado, con un principio y un final claros. No es una charla abierta sin rumbo.</p>
+      <p class="eyebrow">{process.eyebrow}</p>
+      <h2>{process.title}</h2>
+      <p class="lead" set:html={inlineMd(process.lead)} />
     </div>
     <div class="steps">
+      {process.steps.map((step, i) => (
       <div class="step">
-        <div class="n">01</div>
+        <div class="n">{String(i + 1).padStart(2, '0')}</div>
         <div class="stack-sm">
-          <span class="when">Primer encuentro</span>
-          <h3>Encuadre</h3>
-          <p>Qué te trae, qué te preocupa, qué esperás de esto. Salís sabiendo cómo vamos a trabajar y cuánto va a durar.</p>
+          <span class="when">{step.when}</span>
+          <h3>{step.title}</h3>
+          <p set:html={inlineMd(step.text)} />
         </div>
       </div>
-      <div class="step">
-        <div class="n">02</div>
-        <div class="stack-sm">
-          <span class="when">Siguientes encuentros</span>
-          <h3>Explorar</h3>
-          <p>Relevamos tu situación actual, tus intereses y aptitudes. Trabajamos con técnicas y entrevistas, no con un cuestionario que escupe un resultado.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="n">03</div>
-        <div class="stack-sm">
-          <span class="when">Etapa de información</span>
-          <h3>Informarse en serio</h3>
-          <p>Carreras, planes de estudio, universidades, qué se hace realmente en cada profesión. Mucha ansiedad se disuelve con información concreta.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="n">04</div>
-        <div class="stack-sm">
-          <span class="when">Cierre</span>
-          <h3>Devolución</h3>
-          <p>Una devolución oral y un informe escrito que te llevás — sobre todo si estás terminando el secundario. Queda como registro de todo lo que trabajamos.</p>
-        </div>
-      </div>
+      ))}
     </div>
   </div>
 </section>
@@ -101,29 +72,29 @@ const latest = (await getPublishedPosts()).slice(0, 3);
 <section class="band tint">
   <div class="stack-lg">
     <div class="stack-sm wide">
-      <p class="eyebrow">Del blog</p>
-      <h2>Escribo sobre esto.</h2>
+      <p class="eyebrow">{blog.eyebrow}</p>
+      <h2>{blog.title}</h2>
     </div>
     <div class="posts" id="home-posts">
       {latest.length > 0 ? (
         <PostList posts={latest} />
       ) : (
       <article class="post">
-        <span class="meta">Próximamente</span>
-        <h3><a href="/blog/">El primer artículo está en camino</a></h3>
-        <p>En cuanto publique el primero, va a aparecer acá.</p>
+        <span class="meta">{blog.empty_meta}</span>
+        <h3><a href="/blog/">{blog.empty_title}</a></h3>
+        <p set:html={inlineMd(blog.empty_text)} />
       </article>
       )}
     </div>
-    <div><a class="btn ghost" href="/blog/">Ver todos los artículos</a></div>
+    <div><a class="btn ghost" href="/blog/">{blog.cta}</a></div>
   </div>
 </section>
 
 <section class="band">
   <div class="stack narrow">
-    <h2>Una primera entrevista no compromete a nada.</h2>
-    <p class="lead">Nos conocemos, me contás en qué andás y te explico cómo trabajo. Si te sirve, seguimos.</p>
-    <div class="btnrow"><a class="btn" href="/contacto/">Escribirme</a></div>
+    <h2>{closing.title}</h2>
+    <p class="lead" set:html={inlineMd(closing.lead)} />
+    <div class="btnrow"><a class="btn" href="/contacto/">{closing.cta}</a></div>
   </div>
 </section>
 

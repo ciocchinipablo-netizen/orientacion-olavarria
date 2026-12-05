@@ -1,4 +1,5 @@
 ---
+import { getImage, Picture } from 'astro:assets';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDate, getPublishedPosts, isoDate, type Post } from '../../lib/posts';
@@ -18,6 +19,10 @@ const { title, excerpt, category, date, image, imageAlt } = post.data;
 const { Content } = await render(post);
 
 const url = new URL(Astro.url.pathname, Astro.site).href;
+// Same transform as BaseLayout's og:image, so it resolves to the same file.
+const shareImage = image ? await getImage({ src: image, width: Math.min(image.width, 1200), format: 'jpg' }) : undefined;
+// Article column is 680px wide; offer up to 2x, never upscaling the original.
+const coverWidths = image ? [...new Set([340, 680, 1020, 1360].map((w) => Math.min(w, image.width)))] : [];
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -28,7 +33,7 @@ const jsonLd = {
   inLanguage: 'es-AR',
   mainEntityOfPage: url,
   url,
-  image: image ? new URL(image, Astro.site).href : DEFAULT_IMAGE,
+  image: shareImage ? new URL(shareImage.src, Astro.site).href : DEFAULT_IMAGE,
   author: { '@type': 'Person', '@id': PERSON_ID, name: 'Pablo Ciocchini', url: new URL('/sobre-mi/', Astro.site).href },
   publisher: { '@id': PRACTICE_ID },
 };
@@ -46,7 +51,17 @@ const jsonLd = {
 
 <section class="band">
   <article class="article-body">
-    {image && <img src={image} alt={imageAlt ?? ''} loading="lazy" decoding="async" />}
+    {image && (
+      <Picture
+        src={image}
+        alt={imageAlt ?? ''}
+        formats={['avif', 'webp']}
+        widths={coverWidths}
+        sizes="(max-width: 720px) 100vw, 680px"
+        loading="lazy"
+        decoding="async"
+      />
+    )}
     <Content />
     <p><a href="/blog/">← Volver a los artículos</a></p>
   </article>
